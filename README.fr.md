@@ -37,4 +37,4 @@ Pour l'e-mail, `ip-change.sh` suppose que la commande `mail` fonctionne sur la m
 
 L'API n'enregistre pas les adresses. Gardez un rythme raisonnable : une requête par minute suffit. La liste complète des points d'accès est dans la [documentation de l'API](https://www.showip.fr/api/).
 
-Ce dépôt est tenu par l'auteur de ShowIP.
+Ce dépôt est maintenu par l'auteur de ShowIP.
