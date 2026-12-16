@@ -1,0 +1,22 @@
+# Add to configuration.yaml
+sensor:
+  - platform: rest
+    name: Public IP
+    resource: https://ipv4.showip.fr/ip.json
+    value_template: "{{ value_json.ip }}"
+    scan_interval: 600
+
+automation:
+  - alias: Public IP address changed
+    triggers:
+      - trigger: state
+        entity_id: sensor.public_ip
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.from_state.state not in ['unknown', 'unavailable']
+             and trigger.to_state.state not in ['unknown', 'unavailable'] }}
+    actions:
+      - action: notify.notify
+        data:
+          message: "New public IP address: {{ trigger.to_state.state }}"
